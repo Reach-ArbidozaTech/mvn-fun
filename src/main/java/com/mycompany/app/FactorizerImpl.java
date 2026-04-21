@@ -6,7 +6,6 @@ import java.util.stream.Stream;
 
 class FactorizerImpl implements Factorizer {
 
-    // Lazy singleton
     private static FactorizerImpl instance;
 
     private FactorizerImpl() {}
@@ -20,20 +19,25 @@ class FactorizerImpl implements Factorizer {
 
     @Override
     public void run(String[] args) {
+
+        System.out.println("Hello Factorizer!");
+
         Stream.of(args).forEach(arg -> {
             try {
-                int n = Integer.parseInt(arg);
 
-                List<Integer> factors = factorize(n);
+                long n = Long.parseLong(arg);
 
-                boolean isPrime = factors.size() == 1;
+                List<Long> factors = factorize(n);
 
-                System.out.printf(
-                    " - n=%d -> %s%s%n",
-                    n,
-                    factors,
-                    isPrime ? " (prime number)" : ""
-                );
+                boolean isPrime = (n > 1 && factors.size() == 1 && factors.get(0) == n);
+
+                System.out.print(" - n=" + n + " -> " + factors);
+
+                if (isPrime) {
+                    System.out.print(" (isPrime)");
+                }
+
+                System.out.println();
 
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input: " + arg);
@@ -41,27 +45,37 @@ class FactorizerImpl implements Factorizer {
         });
     }
 
-    @Override
-    public List<Integer> factorize(Integer n) {
-        List<Integer> factors = new ArrayList<>();
+@Override
+public List<Long> factorize(Long n) {
 
-        if (n == null || n <= 1) {
-            return factors;
-        }
+    List<Long> factors = new ArrayList<>();
 
-        int num = n;
-
-        for (int i = 2; i * i <= num; i++) {
-            while (num % i == 0) {
-                factors.add(i);
-                num /= i;
-            }
-        }
-
-        if (num > 1) {
-            factors.add(num);
-        }
-
+    if (n == null || n <= 1) {
         return factors;
+    }
+
+    long num = n;
+
+    // factor 2
+    while (num % 2 == 0) {
+        factors.add(2L);
+        num /= 2;
+    }
+
+    // odd factors
+    for (long i = 3; i * i <= num; i += 2) {
+
+        while (num % i == 0) {
+            factors.add(i);
+            num /= i;
+        }
+    }
+
+    // remaining prime factor
+    if (num > 1) {
+        factors.add(num);
+    }
+
+    return factors;
     }
 }
