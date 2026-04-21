@@ -1,4 +1,4 @@
-package com.mycompany.app;
+package de.factorizer;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -68,22 +68,25 @@ public class FactorizerTests {
         assertEquals(List.of(7L, 23L, 59L, 1153L),
                 factorizer.factorize(10952347L));
     }
+
     @Test
     @Order(108)
     void test_n100000039() {
         assertEquals(List.of(100000039L),
                 factorizer.factorize(100000039L));
     }
+
     @Test
     @Order(112)
     void test012_factorize_case_n_is_12() {
 
-    long n = 12L;
+        long n = 12L;
 
-    List<Long> actual = factorizer.factorize(n);
+        List<Long> actual = factorizer.factorize(n);
 
-    assertThat(actual, containsInAnyOrder(2L, 2L, 3L));
+        assertThat(actual, containsInAnyOrder(2L, 2L, 3L));
     }
+
     @Test
     @Order(200)
     void test_bulk_cases() {
