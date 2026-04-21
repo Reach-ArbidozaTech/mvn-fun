@@ -1,0 +1,6 @@
+[submodule "gitmodule-vscode-mvn-fun"]
+	path = gitmodule-vscode-mvn-fun
+	url = https://github.com/sgra64/gitmodule-vscode-mvn-fun.git
+[submodule ".vscode"]
+	path = .vscode
+	url = https://github.com/sgra64/gitmodule-vscode-mvn-fun
